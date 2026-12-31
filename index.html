@@ -1130,6 +1130,51 @@ setPin=function(){
  };
 };
 </script>
+ <script>
+var syncShop={shop1:0,shop2:0};
+pushCloud=function(s){
+  if(!s)return;
+  var d={};
+  ['items','debts','inv','purch','exps','sups'].forEach(function(x){d[x]=loadShop(s)[x]||[]});
+  d.updatedAt=Date.now();
+  syncShop[s]=d.updatedAt;
+  fetch(DBURL+'/shopData/'+s+'.json',{method:'PUT',body:JSON.stringify(d)}).catch(function(){});
+};
+var saveBeforePatch=save;
+save=function(){
+  var s=cur;
+  saveBeforePatch();
+  clearTimeout(window._st2);
+  window._st2=setTimeout(function(){pushCloud(s)},900);
+};
+var wipeBeforePatch=wipeShop;
+wipeShop=function(){
+  var s=cur;
+  wipeBeforePatch();
+  setTimeout(function(){pushCloud(s)},600);
+};
+function pullShop(){
+  fetch(DBURL+'/shopData.json').then(function(r){return r.json()}).then(function(d){
+    if(!d)return;
+    ['shop1','shop2'].forEach(function(s){
+      if(!d[s])return;
+      var ts=d[s].updatedAt||d.updatedAt||0;
+      if(ts<=syncShop[s])return;
+      syncShop[s]=ts;
+      ['items','debts','inv','purch','exps','sups'].forEach(function(x){
+        localStorage.setItem(s+'_'+x,JSON.stringify(d[s][x]||[]));
+      });
+      if(s===cur)loadAll();
+    });
+  }).catch(function(){});
+}
+setTimeout(function(){
+  syncShop.shop1=lastSync;
+  syncShop.shop2=lastSync;
+  lastSync=99999999999999;
+  setInterval(pullShop,10000);
+},3000);
+</script>
 </body></html>
 
 
