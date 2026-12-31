@@ -1252,6 +1252,7 @@ if(b){var p=b.parentNode;
  var e=document.createElement('button');e.textContent='📊 تصدير Excel';e.onclick=exportExcel;p.appendChild(e);
  var l=document.createElement('button');l.textContent='📜 سجل التعديلات';l.onclick=showLog;p.appendChild(l)}
 show();
+ p.style.display='grid';p.style.gridTemplateColumns='1fr 1fr';p.style.gap='8px';p.querySelector('b').style.gridColumn='1/-1';p.querySelectorAll('br').forEach(function(x){x.style.display='none'});
 })();
 </script>
 </body></html>
