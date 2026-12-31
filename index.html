@@ -1241,7 +1241,7 @@ window.exportExcel=function(){
  h+='</body></html>';
  var a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob(['\ufeff'+h],{type:'application/vnd.ms-excel'}));
- a.download='بيانات-المعرض-'+today()+'.xls';a.click();alert('اتحفظ ملف Excel في التنزيلات')};
+ a.download='بيانات-'+NAMES[cur]+'-'+today()+'.xls';
 pushCloud=function(s){
  if(!s){pushCloud('shop1');pushCloud('shop2');return}
  var d={};['items','debts','inv','purch','exps','sups','log'].forEach(function(x){d[x]=loadShop(s,x)});
