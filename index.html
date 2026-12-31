@@ -1227,7 +1227,7 @@ window.showLog=function(){
 function tbl(title,rows){return '<h2>'+title+'</h2><table border="1">'+rows+'</table><br>'}
 window.exportExcel=function(){
  var h='<html dir="rtl"><head><meta charset="utf-8"></head><body>';
- ['shop1','shop2'].forEach(function(s){
+ [cur].forEach(function(s){
   h+='<h1>'+NAMES[s]+'</h1>';
   h+=tbl('المخزون','<tr><th>الصنف</th><th>العدد</th><th>شراء</th><th>بيع</th><th>قيمة المخزون</th></tr>'
    +loadShop(s,'items').map(function(v){return '<tr><td>'+v.n+'</td><td>'+v.q+'</td><td>'+v.buy+'</td><td>'+v.sell+'</td><td>'+(v.q*v.buy)+'</td></tr>'}).join(''));
