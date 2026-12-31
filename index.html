@@ -1175,6 +1175,85 @@ setTimeout(function(){
   setInterval(pullShop,10000);
 },3000);
 </script>
+ <script>
+(function(){
+var COLS=[['items','المخزون'],['inv','فواتير البيع'],['purch','فواتير الشراء'],['debts','المديونية'],['sups','الموردين'],['exps','المصاريف']];
+function oldArr(x){try{return JSON.parse(localStorage.getItem(cur+'_'+x))||[]}catch(e){return[]}}
+function device(){var d=localStorage.getItem('__sync_device');
+ if(!d){d=prompt('اكتب اسمك أو اسم الجهاز ده (هيظهر في سجل التعديلات)','')||'جهاز';localStorage.setItem('__sync_device',d)}return d}
+function summary(v){return v.n||v.name||v.cust||v.sup||v.cat||('#'+(v.id||''))}
+function diffs(){
+ var out=[],now={items:items,inv:invs,purch:purch,debts:debts,sups:sups,exps:exps};
+ COLS.forEach(function(c){
+  var o=oldArr(c[0]),n=now[c[0]]||[];
+  if(JSON.stringify(o)==JSON.stringify(n))return;
+  if(c[0]=='items'){
+   var om={},nm={};o.forEach(function(v){om[v.n]=v});n.forEach(function(v){nm[v.n]=v});
+   n.forEach(function(v){var a=om[v.n];
+    if(!a)out.push('إضافة صنف: '+v.n+' (عدد '+v.q+')');
+    else if(a.q!=v.q||a.buy!=v.buy||a.sell!=v.sell)
+     out.push('تعديل صنف: '+v.n+' | العدد '+a.q+' ← '+v.q+' | شراء '+a.buy+' ← '+v.buy+' | بيع '+a.sell+' ← '+v.sell)});
+   o.forEach(function(v){if(!nm[v.n])out.push('مسح صنف: '+v.n)});
+  }else if(n.length>o.length)out.push('إضافة في '+c[1]+': '+summary(n[n.length-1]));
+  else if(n.length<o.length)out.push('مسح من '+c[1]);
+  else out.push('تعديل في '+c[1]);
+ });return out}
+var prevSave=save;
+save=function(){
+ var d=[];try{d=diffs()}catch(e){}
+ if(d.length){var log=oldArr('log'),t=new Date().toLocaleString('ar-EG'),who=device();
+  d.forEach(function(x){log.push({t:t,who:who,txt:x})});
+  if(log.length>500)log=log.slice(-500);
+  localStorage.setItem(cur+'_log',JSON.stringify(log))}
+ prevSave()};
+window.setLow=function(){var v=prompt('نبّهني لما العدد يبقى كام أو أقل؟',localStorage.getItem(cur+'_low')||3);
+ if(v===null)return;localStorage.setItem(cur+'_low',num(v));show()};
+var prevShow=show;
+show=function(){prevShow();
+ var lim=+localStorage.getItem(cur+'_low')||3;
+ var low=items.filter(function(it){return it.q<=lim}).sort(function(a,b){return a.q-b.q});
+ $('lowBox').innerHTML='<div class="card low">⚠️ قرب يخلص ('+low.length+')، الحد '+lim+':<br>'
+ +(low.length?low.map(function(it){return (it.q<=0?'🔴 ':'🟠 ')+it.n+' (باقي '+it.q+')'}).join('<br>'):'مفيش أصناف ناقصة')
+ +'<br><button class="small" onclick="setLow()">تغيير حد التنبيه</button></div>'};
+window.showLog=function(){
+ var log=oldArr('log').slice().reverse();
+ var box=document.createElement('div');
+ box.style.cssText='position:fixed;inset:0;background:#000c;z-index:999;overflow:auto;padding:12px';
+ box.innerHTML='<div class="card"><b>سجل تعديلات '+NAMES[cur]+'</b><br><br>'
+ +(log.length?log.map(function(e){return '🕐 '+e.t+'<br>👤 '+e.who+'<br>'+e.txt+'<hr>'}).join(''):'لسه مفيش تعديلات متسجلة')
+ +'<button class="red" style="width:100%">قفل</button></div>';
+ box.querySelector('button').onclick=function(){box.remove()};
+ document.body.appendChild(box)};
+function tbl(title,rows){return '<h2>'+title+'</h2><table border="1">'+rows+'</table><br>'}
+window.exportExcel=function(){
+ var h='<html dir="rtl"><head><meta charset="utf-8"></head><body>';
+ ['shop1','shop2'].forEach(function(s){
+  h+='<h1>'+NAMES[s]+'</h1>';
+  h+=tbl('المخزون','<tr><th>الصنف</th><th>العدد</th><th>شراء</th><th>بيع</th><th>قيمة المخزون</th></tr>'
+   +loadShop(s,'items').map(function(v){return '<tr><td>'+v.n+'</td><td>'+v.q+'</td><td>'+v.buy+'</td><td>'+v.sell+'</td><td>'+(v.q*v.buy)+'</td></tr>'}).join(''));
+  h+=tbl('فواتير البيع','<tr><th>رقم</th><th>اليوم</th><th>العميل</th><th>الإجمالي</th><th>المدفوع</th><th>الباقي</th></tr>'
+   +loadShop(s,'inv').map(function(v){return '<tr><td>'+v.id+'</td><td>'+v.day+'</td><td>'+(v.name||v.cust||'')+'</td><td>'+v.total+'</td><td>'+(v.paid||0)+'</td><td>'+(v.remain||0)+'</td></tr>'}).join(''));
+  h+=tbl('فواتير الشراء','<tr><th>رقم</th><th>اليوم</th><th>المورد</th><th>الإجمالي</th><th>المدفوع</th><th>الباقي</th></tr>'
+   +loadShop(s,'purch').map(function(v){return '<tr><td>'+v.id+'</td><td>'+v.day+'</td><td>'+v.sup+'</td><td>'+v.total+'</td><td>'+(v.paid==null?v.total:v.paid)+'</td><td>'+(v.remain||0)+'</td></tr>'}).join(''));
+  h+=tbl('المصاريف','<tr><th>اليوم</th><th>البند</th><th>المبلغ</th><th>ملحوظة</th></tr>'
+   +loadShop(s,'exps').map(function(v){return '<tr><td>'+v.day+'</td><td>'+v.cat+'</td><td>'+v.amount+'</td><td>'+(v.note||'')+'</td></tr>'}).join(''));
+ });
+ h+='</body></html>';
+ var a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob(['\ufeff'+h],{type:'application/vnd.ms-excel'}));
+ a.download='بيانات-المعرض-'+today()+'.xls';a.click();alert('اتحفظ ملف Excel في التنزيلات')};
+pushCloud=function(s){
+ if(!s){pushCloud('shop1');pushCloud('shop2');return}
+ var d={};['items','debts','inv','purch','exps','sups','log'].forEach(function(x){d[x]=loadShop(s,x)});
+ d.updatedAt=Date.now();syncShop[s]=d.updatedAt;
+ fetch(DBURL+'/shopData/'+s+'.json',{method:'PUT',body:JSON.stringify(d)}).catch(function(){})};
+var b=document.querySelector('button[onclick="exportData()"]');
+if(b){var p=b.parentNode;
+ var e=document.createElement('button');e.textContent='📊 تصدير Excel';e.onclick=exportExcel;p.appendChild(e);
+ var l=document.createElement('button');l.textContent='📜 سجل التعديلات';l.onclick=showLog;p.appendChild(l)}
+show();
+})();
+</script>
 </body></html>
 
 
