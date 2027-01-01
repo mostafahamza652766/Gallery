@@ -1723,6 +1723,10 @@ f(DBURL+'/shopData/offerCatalog.json').then(function(r){return r.json()}).then(f
 <script>
 (function(){var f=window.fetch;window.fetch=function(u,o){var p=f.apply(this,arguments);try{if(typeof u=='string'&&u.indexOf('offerCatalog')>-1&&o&&o.method=='PUT'){p.then(function(r){r.clone().text().then(function(t){alert('النشر: '+r.status+' '+t.slice(0,200))})})}}catch(e){}return p}})();
 </script>
+<script>
+(function(){var f=window.fetch;window.fetch=function(u,o){if(typeof u=='string')u=u.replace('/shopData/offerCatalog.json','/shopData/shop1/offerCatalog.json');try{if(typeof u=='string'&&u.indexOf('offerCatalog')>-1&&o&&o.method=='PUT')localStorage.setItem('shop1_offerCatalog',o.body)}catch(e){}return f.call(this,u,o)};
+if(typeof collectData=='function'){var c=collectData;collectData=function(){var d=c();delete d.offerCatalog;try{var v=localStorage.getItem('shop1_offerCatalog');if(v&&d.shop1)d.shop1.offerCatalog=JSON.parse(v)}catch(e){}return d}}})();
+</script>
 </body></html>
 
 
