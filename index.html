@@ -1627,6 +1627,14 @@ setInterval(function(){
  });
 },1000);
 </script>
+<script>
+setInterval(function(){
+ document.querySelectorAll('button').forEach(function(b){
+  var t=b.textContent;
+  if(t.indexOf('🔄')>-1||t.indexOf('مزامنة الآن')>-1||t.indexOf('GET :')>-1||t.indexOf('PUT :')>-1)b.style.display='none';
+ });
+},100);
+</script>
 </body></html>
 
 
