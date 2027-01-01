@@ -180,7 +180,7 @@ function checkPin(){if($('pinInput').value==localStorage.getItem('pin'))$('lock'
 function wipeShop(){
  if(!confirm('هتمسح كل بيانات '+NAMES[cur]+' بس، والمعرض التاني زي ما هو. متأكد؟'))return;
  if(prompt('اكتب كلمة مسح عشان تكمل')!='مسح')return alert('اتلغى المسح');
- ['items','debts','inv','purch','exps','sups'].forEach(function(x)localStorage.setItem(k(x),'[]')
+ ['items','debts','inv','purch','exps','sups'].forEach(function(x){localStorage.setItem(k(x),'[]')});
  loadAll();tab('stock');alert('اتمسحت كل بيانات '+NAMES[cur])}
 function loadAll(){items=load('items');debts=load('debts');invs=load('inv');
  purch=load('purch');exps=load('exps');sups=load('sups');
