@@ -1383,6 +1383,31 @@ btn.onclick=function(){
 };
 })();
 </script>
+<script>
+(function(){
+var manualUntil=0;
+document.addEventListener('click',function(e){
+ var t=(e.target.textContent||'').trim();
+ if(t.indexOf('تغيير المعرض')>-1||t.indexOf('اختيار المعرض')>-1||t==='رجوع'||t.indexOf('⬅')>-1)manualUntil=Date.now()+15000;
+},true);
+setInterval(function(){
+ try{
+  if(typeof cur!=='undefined'&&cur!==null&&cur!==''){
+   localStorage.setItem('myGallery',cur);return;
+  }
+  if(Date.now()<manualUntil)return;
+  var saved=localStorage.getItem('myGallery');
+  if(saved===null||typeof NAMES==='undefined')return;
+  var name=NAMES[saved];if(!name)return;
+  var btns=document.querySelectorAll('button,div');
+  for(var i=0;i<btns.length;i++){
+   var t=(btns[i].textContent||'').trim();
+   if(btns[i].offsetParent!==null&&t.indexOf(name)>-1&&t.length<80){btns[i].click();break;}
+  }
+ }catch(e){}
+},600);
+})();
+</script>
 </body></html>
 
 
