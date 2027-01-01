@@ -1900,6 +1900,23 @@ try{origFetch=guard(origFetch)}catch(e){}
 window.fetch=guard(window.fetch);
 })();
 </script>
+<script>
+(function(){
+function guard(f){
+return function(u,o){
+if(typeof u=='string'&&/\/shopData\/shop1\.json/.test(u)&&o&&o.method=='PUT'){
+var self=this;
+return f.call(self,u).then(function(r){return r.json()}).then(function(old){
+try{var d=JSON.parse(o.body);
+var v=localStorage.getItem('shop1_offerCatalog');
+var cat=v?JSON.parse(v):(old&&old.offerCatalog);
+if(cat)d.offerCatalog=cat;
+o.body=JSON.stringify(d)}catch(e){}
+return f.call(self,u,o)}).catch(function(){return f.call(self,u,o)});}
+return f.call(this,u,o);};}
+try{origFetch=guard(origFetch)}catch(e){}
+})();
+</script>
 </body></html>
 
 
