@@ -1277,7 +1277,6 @@ function fixBtns(){
   }
  });
 }
-setInterval(fixBtns,1500);
 window.addEventListener('load',function(){
  var t=localStorage.getItem('lastTab');
  if(t&&document.getElementById(t))setTimeout(function(){oldTab(t);fixBtns()},300);
