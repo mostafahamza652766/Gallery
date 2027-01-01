@@ -1408,6 +1408,17 @@ setInterval(function(){
 },600);
 })();
 </script>
+<script>
+(function(){
+var origFetch=window.fetch;
+window.fetch=function(url,opt){
+ if(String(url).indexOf('firebaseio.com')>-1){
+  return Promise.resolve({ok:true,json:function(){return Promise.resolve(null)},text:function(){return Promise.resolve('')}});
+ }
+ return origFetch.apply(this,arguments);
+};
+})();
+</script>
 </body></html>
 
 
