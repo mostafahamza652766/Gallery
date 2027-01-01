@@ -1749,6 +1749,19 @@ try{if(typeof u=='string'&&u.indexOf('offerCatalog')>-1&&o&&o.method=='PUT'){p.t
 return p;};
 })();
 </script>
+<script>
+(function(){
+var f=window.fetch;
+window.fetch=function(u,o){
+if(typeof u=='string'&&/\/shopData\.json/.test(u)&&(!o||!o.method||o.method=='GET')){
+return f.call(this,u,o).then(function(r){return r.json()}).then(function(d){
+try{var log=d&&d.shop1&&d.shop1.log;var e=null;
+if(Array.isArray(log))log.forEach(function(x){if(x&&x.__oc)e=x.__oc});
+if(e){var c=JSON.parse(e);d.offerCatalog=c;if(d.shop1)d.shop1.offerCatalog=c;}}catch(err){}
+return new Response(JSON.stringify(d),{headers:{'Content-Type':'application/json'}});});}
+return f.call(this,u,o);};
+})();
+</script>
 </body></html>
 
 
