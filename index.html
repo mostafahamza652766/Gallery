@@ -1419,6 +1419,39 @@ window.fetch=function(url,opt){
 };
 })();
 </script>
+<script>
+(function(){
+document.querySelectorAll('button').forEach(function(b){
+ if(b.textContent.indexOf('طباعة بيان الأسعار')>-1&&b.style.position==='fixed')b.remove();
+});
+var btn=document.createElement('button');
+btn.id='printPricesBtn';
+btn.textContent='🖨️ طباعة بيان الأسعار';
+btn.style.cssText='position:fixed;bottom:18px;left:18px;z-index:998;padding:14px 20px;border:0;border-radius:30px;background:#1565c0;color:#fff;font-size:16px;font-weight:bold;box-shadow:0 4px 14px #0006;display:none';
+document.body.appendChild(btn);
+function pricesOpen(){
+ var t=document.getElementById('pTitle');
+ return t&&t.offsetParent!==null&&t.textContent.indexOf('بيان أسعار')>-1;
+}
+setInterval(function(){btn.style.display=pricesOpen()?'block':'none'},400);
+btn.onclick=function(){
+ var t=document.getElementById('pTitle');
+ var box=t.closest('.card')||t.parentElement;
+ var clone=box.cloneNode(true);
+ clone.querySelectorAll('button,input,select,textarea').forEach(function(e){e.remove()});
+ var info=(typeof INFO!=='undefined'&&INFO[cur])||{};
+ var head='<div style="text-align:center;font-size:14px;margin-bottom:12px">'
+ +(info.addr||'')+'<br>الإدارة: '+(info.mgr||'')+' | '+(info.phone||'')
+ +'<br>التاريخ: '+new Date().toLocaleDateString('ar-EG')+'</div>';
+ var w=window.open('','_blank');
+ w.document.write('<html dir="rtl"><head><meta charset="utf-8"><title>بيان أسعار</title>'
+ +'<style>body{font-family:sans-serif}table{width:100%;border-collapse:collapse;text-align:center}'
+ +'th,td{border:1px solid #333;padding:8px}th{background:#159947;color:#fff}</style></head><body>'
+ +head+clone.innerHTML+'</body></html>');
+ w.document.close();w.focus();setTimeout(function(){w.print()},400);
+};
+})();
+</script>
 </body></html>
 
 
