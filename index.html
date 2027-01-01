@@ -1265,6 +1265,63 @@ show();
 <script>(function(){function go(){document.querySelectorAll('button').forEach(function(b){var t=b.textContent.trim();if(t=='تعديل'||t=='مسح'){b.style.width='76px';b.style.height='44px';b.style.fontSize='16px';b.style.fontWeight='700';b.style.padding='0';b.style.boxSizing='border-box';if(t=='تعديل')b.style.marginLeft='84px'}})}go();new MutationObserver(go).observe(document.body,{childList:true,subtree:true})})()</script>
 <script>(function(){function go(){document.querySelectorAll('button').forEach(function(b){if(b.textContent.trim()=='تعديل')b.style.marginLeft='98px'})}go();new MutationObserver(go).observe(document.body,{childList:true,subtree:true})})()</script>
 <script>(function(){function go(){document.querySelectorAll('button').forEach(function(b){var t=b.textContent.trim();if(t=='تعديل'){b.textContent='✏️ تعديل';b.style.width='86px';b.style.height='40px';b.style.fontSize='15px';b.style.marginLeft='62px'}if(t=='مسح'){b.textContent='🗑️';b.title='مسح';b.style.width='46px';b.style.height='40px';b.style.fontSize='18px';b.style.background='#ffe3e3';b.style.color='#c0392b';b.style.border='1px solid #f0b4b4'}})}go();new MutationObserver(go).observe(document.body,{childList:true,subtree:true})})()</script>
+<script>
+(function(){
+document.addEventListener('click',function(e){
+var b=e.target.closest('button');
+if(!b||b.textContent.indexOf('تعديل')<0||!e.isTrusted)return;
+e.preventDefault();e.stopPropagation();
+var card=b.parentElement;
+var m=card.textContent.match(/العدد:\s*(\d+)[\s\S]*?شراء:\s*([\d.]+)[\s\S]*?بيع:\s*([\d.]+)/);
+if(!m)return;
+var nameEl=card.querySelector('b,strong,h3,h4');
+var oldName=nameEl?nameEl.textContent.trim():card.innerText.split('\n')[0].trim();
+var ov=document.createElement('div');
+ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
+ov.innerHTML='<div style="background:#fff;border-radius:16px;padding:20px;width:100%;max-width:380px;direction:rtl;font-family:inherit">'
++'<h3 style="margin:0 0 14px">تعديل الصنف</h3>'
++'<label>اسم الصنف</label><input id="en" style="width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ccc;border-radius:10px;box-sizing:border-box">'
++'<label>سعر الشراء</label><input id="eb" type="number" style="width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ccc;border-radius:10px;box-sizing:border-box">'
++'<label>سعر البيع</label><input id="es" type="number" style="width:100%;padding:12px;margin:6px 0 16px;border:1px solid #ccc;border-radius:10px;box-sizing:border-box">'
++'<button id="esave" style="width:100%;padding:14px;background:#2563eb;color:#fff;border:0;border-radius:10px;font-size:16px;font-weight:700">حفظ</button>'
++'<button id="ecancel" style="width:100%;padding:12px;background:#eee;border:0;border-radius:10px;margin-top:8px">إلغاء</button></div>';
+document.body.appendChild(ov);
+ov.querySelector('#en').value=oldName;
+ov.querySelector('#eb').value=m[2];
+ov.querySelector('#es').value=m[3];
+ov.querySelector('#ecancel').onclick=function(){ov.remove()};
+ov.querySelector('#esave').onclick=function(){
+var nn=ov.querySelector('#en').value.trim(),qq=m[1],bb=ov.querySelector('#eb').value,ss=ov.querySelector('#es').value;
+ov.remove();
+var oa=window.alert,oc=window.confirm;
+window.alert=function(){};window.confirm=function(){return true};
+if(nn&&nn!=oldName){
+var ins=document.querySelectorAll('input');
+ins.forEach(function(i){
+if(i.placeholder.indexOf('اسم')>-1)i.value=nn;
+else if(i.placeholder.indexOf('العدد')>-1)i.value=qq;
+else if(i.placeholder.indexOf('الشراء')>-1)i.value=bb;
+else if(i.placeholder.indexOf('البيع')>-1)i.value=ss;
+i.dispatchEvent(new Event('input',{bubbles:true}));
+});
+var add=[].slice.call(document.querySelectorAll('button')).find(function(x){return x.textContent.indexOf('إضافة جهاز')>-1});
+if(add)add.click();
+setTimeout(function(){
+var del=[].slice.call(card.querySelectorAll('button')).find(function(x){return x.textContent.indexOf('🗑')>-1});
+if(del)del.click();
+setTimeout(function(){window.alert=oa;window.confirm=oc},500);
+},600);
+}else{
+var q=[qq,bb,ss],op=window.prompt;
+window.prompt=function(){return q.shift()};
+b.click();
+setTimeout(function(){window.prompt=op;window.alert=oa;window.confirm=oc},500);
+}
+};
+},true);
+})();
+</script>
+ <script>(function(){function go(){document.querySelectorAll('button').forEach(function(b){if(b.textContent.indexOf('تعديل')>-1&&!b.dataset.pm){b.dataset.pm=1;var card=b.parentElement;['+','−'].forEach(function(s){var x=document.createElement('button');x.textContent=s;x.style.cssText='width:36px;height:32px;font-size:18px;font-weight:700;margin:6px 0 0 6px;padding:0;border-radius:8px';x.onclick=function(){var m=card.textContent.match(/العدد:\s*(\d+)[\s\S]*?شراء:\s*([\d.]+)[\s\S]*?بيع:\s*([\d.]+)/);if(!m)return;var q=[Math.max(0,+m[1]+(s=='+'?1:-1)),m[2],m[3]];var op=window.prompt,oa=window.alert;window.prompt=function(){return q.shift()};window.alert=function(){};b.click();setTimeout(function(){window.prompt=op;window.alert=oa},300)};card.appendChild(x)})}})}go();new MutationObserver(go).observe(document.body,{childList:true,subtree:true})})()</script>
 </body></html>
 
 
