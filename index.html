@@ -1881,6 +1881,25 @@ h+='</div>';document.body.innerHTML=h;document.body.style.background='#f5f5f5';
 },2000);
 })();
 </script>
+<script>
+(function(){
+function guard(f){
+return function(u,o){
+if(typeof u=='string'&&/\/shopData\.json/.test(u)&&o&&o.method=='PUT'){
+var self=this;
+return f.call(self,u.replace(/\/shopData\.json.*/,'/shopData/shop1/offerCatalog.json'))
+.then(function(r){return r.json()}).then(function(existing){
+try{var d=JSON.parse(o.body);
+var v=localStorage.getItem('shop1_offerCatalog');
+var cat=v?JSON.parse(v):existing;
+if(cat&&d.shop1)d.shop1.offerCatalog=cat;
+o.body=JSON.stringify(d)}catch(e){}
+return f.call(self,u,o)}).catch(function(){return f.call(self,u,o)});}
+return f.call(this,u,o);};}
+try{origFetch=guard(origFetch)}catch(e){}
+window.fetch=guard(window.fetch);
+})();
+</script>
 </body></html>
 
 
