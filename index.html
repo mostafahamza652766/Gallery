@@ -1525,6 +1525,43 @@ b.style.cssText='position:fixed;bottom:8px;right:8px;z-index:9999;background:#00
 document.body.appendChild(b);
 })();
 </script>
+<script>
+setTimeout(function(){
+ function xhr(method,url,body,cb){
+  var x=new XMLHttpRequest();x.open(method,url,true);
+  x.onload=function(){try{cb(JSON.parse(x.responseText))}catch(e){cb(null)}};
+  x.onerror=function(){cb(null)};
+  x.send(body?JSON.stringify(body):null);
+ }
+ window.pullShop=function(){
+  var a=document.activeElement;
+  if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;
+  xhr('GET',DBURL+'/shopData.json',null,function(d){
+   if(!d)return;
+   ['shop1','shop2'].forEach(function(s){
+    if(!d[s]||(d[s].updatedAt||0)<=syncShop[s])return;
+    syncShop[s]=d[s].updatedAt;
+    ['items','debts','inv','purch','exps','sups','log'].forEach(function(x){
+     localStorage.setItem(s+'_'+x,JSON.stringify(d[s][x]||[]));
+    });
+    if(s===cur)loadAll();
+   });
+  });
+ };
+ window.pushCloud=function(s){
+  if(!s){pushCloud('shop1');pushCloud('shop2');return}
+  xhr('GET',DBURL+'/shopData/'+s+'.json',null,function(old){
+   if(old&&old.updatedAt>syncShop[s]){pullShop();return}
+   var d={};
+   ['items','debts','inv','purch','exps','sups','log'].forEach(function(x){d[x]=loadShop(s,x)});
+   d.updatedAt=Date.now();syncShop[s]=d.updatedAt;
+   xhr('PUT',DBURL+'/shopData/'+s+'.json',d,function(){});
+  });
+ };
+ syncShop.shop1=0;syncShop.shop2=0;pullShop();
+ setInterval(pullShop,5000);
+},5000);
+</script>
 </body></html>
 
 
