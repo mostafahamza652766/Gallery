@@ -1651,7 +1651,7 @@ setTimeout(function(){
 (function(){
 if(location.search.indexOf('catalog=1')<0)return;
 document.body.innerHTML='<div style="text-align:center;padding:40px">جاري تحميل العروض...</div>';
-fetch(DBURL+'/shopData/shop1/offerCatalog.json')
+fetch(DBURL+'/shopData/shop1/offerCatalog.json').then(function(r){return r.json();}).then(function(d){
 if(!d||!d.items||!d.items.length){document.body.innerHTML='<div style="text-align:center;padding:40px">مفيش عروض حاليا</div>';return}
 var h='<div style="background:#1565C0;color:#fff;text-align:center;padding:18px"><h1>معرض عبدالعزيز فهمى</h1><div style="font-size:20px">'+d.title+'</div></div>';
 h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px">';
