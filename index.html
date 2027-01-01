@@ -1784,6 +1784,19 @@ h+='</div>';document.body.innerHTML=h;document.body.style.background='#f5f5f5';
 },900);
 })();
 </script>
+<script>
+(function(){
+var ls=loadShop;
+loadShop=function(s,x){var v=ls(s,x);try{
+if(s=='shop1'&&x=='log'){
+var c=localStorage.getItem('shop1_offerCatalog');
+if(!c&&Array.isArray(v))v.forEach(function(e){if(e&&e.__oc)c=e.__oc});
+if(c){localStorage.setItem('shop1_offerCatalog',c);
+v=Array.isArray(v)?v.slice():[];
+v=v.filter(function(e){return !(e&&e.__oc)});
+v.push({__oc:c});}}}catch(e){}return v};
+})();
+</script>
 </body></html>
 
 
