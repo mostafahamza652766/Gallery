@@ -1584,6 +1584,25 @@ b.onclick=function(){
 };
 })();
 </script>
+<script>
+setTimeout(function(){
+ document.querySelectorAll('button').forEach(function(b){
+  if(b.textContent.indexOf('🔄')>-1){
+   b.onclick=function(){
+    b.textContent='🔄 جاري الرفع...';
+    var d={};
+    ['items','debts','inv','purch','exps','sups','log'].forEach(function(x){d[x]=loadShop(cur,x)});
+    d.updatedAt=Date.now();syncShop[cur]=d.updatedAt;
+    var x=new XMLHttpRequest();
+    x.open('PUT',DBURL+'/shopData/'+cur+'.json',true);
+    x.onload=function(){b.textContent='🔄 PUT : '+x.status};
+    x.onerror=function(){b.textContent='🔄 فشل الرفع'};
+    x.send(JSON.stringify(d));
+   };
+  }
+ });
+},5500);
+</script>
 </body></html>
 
 
