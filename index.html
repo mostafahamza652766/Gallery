@@ -1502,6 +1502,21 @@ setTimeout(function(){
 },4000);
 })();
 </script>
+<script>
+setTimeout(function(){
+ window.pushCloud=function(s){
+  if(!s){pushCloud('shop1');pushCloud('shop2');return}
+  fetch(DBURL+'/shopData/'+s+'.json').then(function(r){return r.json()}).then(function(old){
+   if(old&&old.updatedAt>syncShop[s]){pullShop();return}
+   var d={};
+   ['items','debts','inv','purch','exps','sups','log'].forEach(function(x){d[x]=loadShop(s,x)});
+   d.updatedAt=Date.now();syncShop[s]=d.updatedAt;
+   return fetch(DBURL+'/shopData/'+s+'.json',{method:'PUT',body:JSON.stringify(d)});
+  }).catch(function(){});
+ };
+ setInterval(function(){pullShop()},5000);
+},4500);
+</script>
 </body></html>
 
 
