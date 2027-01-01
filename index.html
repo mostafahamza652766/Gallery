@@ -1249,15 +1249,17 @@ pushCloud=function(s){
  fetch(DBURL+'/shopData/'+s+'.json',{method:'PUT',body:JSON.stringify(d)}).catch(function(){})};
 var b=document.querySelector('button[onclick="exportData()"]');
 if(b){var p=b.parentNode;
- var e=document.createElement('button');e.textContent='📊 تصدير Excel';e.onclick=exportExcel;p.appendChild(e);
+ var e=document.createElement('button');e.textContent='📊 تصدير Excel';e.onclick=exportExcel;p.appendChild(e);e.style.display='none';
  var l=document.createElement('button');l.textContent='📜 سجل التعديلات';l.onclick=showLog;p.appendChild(l)}
 show();
  p.style.display='grid';p.style.gridTemplateColumns='1fr 1fr';p.style.gap='8px';p.querySelector('b').style.gridColumn='1/-1';p.querySelectorAll('br').forEach(function(x){x.style.display='none'});
 })();
 </script>
  <script>var bb=document.querySelector('button[onclick="exportData()"]');if(bb){var pp=bb.parentNode;pp.style.display='grid';pp.style.gridTemplateColumns='1fr 1fr';pp.style.gap='8px';var tt=pp.querySelector('b');if(tt)tt.style.gridColumn='1/-1';pp.querySelectorAll('br').forEach(function(x){x.style.display='none'})}</script>
-<script>if(pp&&!document.getElementById('ex1')){var e1=document.createElement('button');e1.id='ex1';e1.textContent='📊 إكسل معرض 1';e1.onclick=function(){exportExcel(1)};pp.appendChild(e1);var e2=document.createElement('button');e2.id='ex2';e2.textContent='📊 إكسل معرض 2';e2.onclick=function(){exportExcel(2)};pp.appendChild(e2)}if(pp)pp.querySelectorAll('button').forEach(function(x){x.style.height='58px';x.style.width='100%';x.style.margin='0';x.style.padding='6px 4px';x.style.fontSize='15px';x.style.lineHeight='1.25';x.style.boxSizing='border-box'})</script>
+ <script>if(pp&&!document.getElementById('ex1')){var e1=document.createElement('button');e1.id='ex1';e1.textContent='📊 إكسل معرض 1';e1.onclick=function(){exportExcel(1)};pp.appendChild(e1);var e2=document.createElement('button');e2.id='ex2';e2.textContent='📊 إكسل معرض 2';e2.onclick=function(){exportExcel(2)};pp.appendChild(e2)}if(pp)pp.querySelectorAll('button').forEach(function(x){x.style.height='58px';x.style.width='100%';x.style.margin='0';x.style.padding='6px 4px';x.style.fontSize='15px';x.style.lineHeight='1.25';x.style.boxSizing='border-box'})</script>
+<script>(function(){var bs=[].slice.call(document.querySelectorAll('button'));var l=bs.filter(function(b){return b.textContent.indexOf('سجل التعديلات')>-1})[0];var w=bs.filter(function(b){return b.textContent.indexOf('مسح كل البيانات')>-1})[0];if(l&&w&&l.parentNode){l.parentNode.appendChild(l);l.parentNode.appendChild(w);w.style.gridColumn='1/-1'}})()</script>
 </body></html>
+
 
 
 
