@@ -1917,6 +1917,20 @@ return f.call(this,u,o);};}
 try{origFetch=guard(origFetch)}catch(e){}
 })();
 </script>
+<script>
+window.pushCloud=async function(s){
+try{
+var d={};
+['items','debts','inv','purch','exps','sups','log'].forEach(function(k){d[k]=loadShop(s,k)});
+var v=localStorage.getItem(s+'_offerCatalog');
+if(v)d.offerCatalog=JSON.parse(v);
+d.updatedAt=Date.now();
+await origFetch('https://mostafa-fahmy-default-rtdb.firebaseio.com/shopData/'+s+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
+setSync('ok');
+}catch(e){setSync('err')}
+};
+alert('تم تفعيل الحفظ الجديد');
+</script>
 </body></html>
 
 
