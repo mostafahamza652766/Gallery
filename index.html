@@ -1932,9 +1932,6 @@ setSync('ok');
 alert('تم تفعيل الحفظ الجديد');
 </script>
 <script>
-alert('المفاتيح: '+Object.keys(localStorage).filter(function(k){return /offer|catalog|عرض/i.test(k)}).join(' , '));
-</script>
-<script>
 var _setItem=localStorage.setItem.bind(localStorage);
 localStorage.setItem=function(k,v){
 _setItem(k,v);
@@ -1946,23 +1943,12 @@ fetch('https://mostafa-fahmy-default-rtdb.firebaseio.com/shopData/'+s+'/offerCat
 alert('تم تفعيل حفظ الكتالوج المباشر');
 </script>
 <script>
-fetch('https://mostafa-fahmy-default-rtdb.firebaseio.com/shopData/shop1/offerCatalog.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:localStorage.getItem('shop1_offerCatalog')})
-.then(function(r){return r.text().then(function(t){alert('الرد: '+r.status+' '+t.slice(0,120))})})
-.catch(function(e){alert('خطأ: '+e.message)});
-</script>
-<script>
-alert('fetch: '+fetch.toString().slice(0,200));
-fetch('https://mostafa-fahmy-default-rtdb.firebaseio.com/shopData/shop1/offerCatalog.json')
-.then(function(r){alert('نوع الرد: '+typeof r+' | '+JSON.stringify(r).slice(0,200))})
-.catch(function(e){alert('خطأ: '+e.message)});
-</script>
-<script>
-fetch('https://mostafa-fahmy-default-rtdb.firebaseio.com/shopData/shop1/offerCatalog.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:localStorage.getItem('shop1_offerCatalog')})
-.then(function(r){return r.text().then(function(t){alert('999 الحالة: '+r.status+' الرد: '+t.slice(0,100))})})
-.catch(function(e){alert('999 خطأ: '+e.message)});
-</script>
-<script>
-alert('888 '+fetch.toString().slice(0,300));
+var x=new XMLHttpRequest();
+x.open('PUT','https://mostafa-fahmy-default-rtdb.firebaseio.com/shopData/shop1/offerCatalog.json',true);
+x.setRequestHeader('Content-Type','application/json');
+x.onload=function(){alert('777 الحالة: '+x.status+' الرد: '+x.responseText.slice(0,100))};
+x.onerror=function(){alert('777 خطأ في الشبكة')};
+x.send(localStorage.getItem('shop1_offerCatalog'));
 </script>
 </body></html>
 
