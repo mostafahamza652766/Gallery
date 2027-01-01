@@ -1452,6 +1452,56 @@ btn.onclick=function(){
 };
 })();
 </script>
+<script>
+(function(){
+var origFetch=window.fetch;
+window.fetch=function(url,opt){
+ if(String(url).indexOf('supabase.co')>-1){
+  return Promise.resolve({ok:true,json:function(){return Promise.resolve([])},text:function(){return Promise.resolve('')}});
+ }
+ return origFetch.apply(this,arguments);
+};
+setInterval(function(){
+ document.querySelectorAll('div').forEach(function(d){
+  var t=d.textContent.trim();
+  if(t.indexOf('☁️')===0&&d.style.position==='fixed')d.style.display='none';
+ });
+},500);
+window.pullShop=function(){
+ var a=document.activeElement;
+ if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;
+ origFetch(DBURL+'/shopData.json').then(function(r){return r.json()}).then(function(d){
+  if(!d)return;
+  ['shop1','shop2'].forEach(function(s){
+   if(!d[s])return;
+   var ts=d[s].updatedAt||0;
+   if(ts<=syncShop[s])return;
+   syncShop[s]=ts;
+   ['items','debts','inv','purch','exps','sups','log'].forEach(function(x){
+    localStorage.setItem(s+'_'+x,JSON.stringify(d[s][x]||[]));
+   });
+   if(s===cur)loadAll();
+  });
+ }).catch(function(){});
+};
+window.pushCloud=function(s){
+ if(!s){pushCloud('shop1');pushCloud('shop2');return}
+ origFetch(DBURL+'/shopData/'+s+'.json').then(function(r){return r.json()}).then(function(old){
+  if(old&&old.updatedAt>syncShop[s]){
+   alert('في تعديل وصل من جهاز تاني، هنحدّث البيانات الأول وبعدين ضيف تعديلك تاني');
+   pullShop();return;
+  }
+  var d={};
+  ['items','debts','inv','purch','exps','sups','log'].forEach(function(x){d[x]=loadShop(s,x)});
+  d.updatedAt=Date.now();syncShop[s]=d.updatedAt;
+  return origFetch(DBURL+'/shopData/'+s+'.json',{method:'PUT',body:JSON.stringify(d)});
+ }).catch(function(){});
+};
+setTimeout(function(){
+ syncShop.shop1=0;syncShop.shop2=0;pullShop();
+},4000);
+})();
+</script>
 </body></html>
 
 
