@@ -1733,6 +1733,9 @@ setTimeout(function(){try{var d=collectData();alert(Object.keys(d)+' | '+Object.
 <script>
 setTimeout(function(){try{alert(typeof pushCloud+'\n'+String(pushCloud).slice(0,900))}catch(e){alert('ERR '+e)}},1500);
 </script>
+<script>
+(function(){var f=origFetch;origFetch=function(u,o){try{if(typeof u=='string'&&u.indexOf('/shopData/shop1.json')>-1&&o&&o.method=='PUT'){var d=JSON.parse(o.body);var v=localStorage.getItem('shop1_offerCatalog');if(v)d.offerCatalog=JSON.parse(v);o.body=JSON.stringify(d)}}catch(e){}return f.call(this,u,o)}})();
+</script>
 </body></html>
 
 
