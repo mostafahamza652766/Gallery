@@ -1620,6 +1620,13 @@ setTimeout(function(){
  });
 },6500);
 </script>
+<script>
+setInterval(function(){
+ document.querySelectorAll('button').forEach(function(b){
+  if(b.textContent.indexOf('🔄')>-1)b.style.display='none';
+ });
+},1000);
+</script>
 </body></html>
 
 
