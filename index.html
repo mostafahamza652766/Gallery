@@ -1635,6 +1635,13 @@ setInterval(function(){
  });
 },100);
 </script>
+<script>
+setTimeout(function(){
+ document.querySelectorAll('button').forEach(function(b){
+  if(b.textContent.trim().endsWith('المخزون'))b.click();
+ });
+},600);
+</script>
 </body></html>
 
 
