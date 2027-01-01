@@ -1651,7 +1651,7 @@ setTimeout(function(){
 (function(){
 if(location.search.indexOf('catalog=1')<0)return;
 document.body.innerHTML='<div style="text-align:center;padding:40px">جاري تحميل العروض...</div>';
-fetch(DBURL+'/offerCatalog.json').then(function(r){return r.json()}).then(function(d){
+fetch(DBURL+'/shopData/offerCatalog.json').then(function(r){return r.json()}).then(function(d){
 if(!d||!d.items||!d.items.length){document.body.innerHTML='<div style="text-align:center;padding:40px">مفيش عروض حاليا</div>';return}
 var h='<div style="background:#1565C0;color:#fff;text-align:center;padding:18px"><h1>معرض عبدالعزيز فهمى</h1><div style="font-size:20px">'+d.title+'</div></div>';
 h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px">';
@@ -1706,12 +1706,18 @@ search.oninput=draw;draw();
 var pub=document.createElement('button');pub.textContent='🚀 نشر وبعت واتساب';pub.style.cssText='width:100%;padding:16px;background:#25D366;color:#fff;border:0;border-radius:12px;margin:10px 0';
 pub.onclick=function(){var out=[];Object.keys(sel).forEach(function(k){var s=sel[k];if(k!='_title'&&s.on&&s.price>0)out.push({n:k,old:s.old||0,price:s.price,img:photos[k]||''})});
 if(!out.length)return alert('علم على صنف وحط سعر عرض');
-fetch(DBURL+'/offerCatalog.json',{method:'PUT',body:JSON.stringify({title:sel._title||'عروض خاصة',items:out})}).then(function(){
+fetch(DBURL+'/shopData/offerCatalog.json',{method:'PUT',body:JSON.stringify({title:sel._title||'عروض خاصة',items:out})}).then(function(){
 window.open('https://wa.me/?text='+encodeURIComponent((sel._title||'عروض خاصة')+' 🎁\nمعرض عبدالعزيز فهمى\n'+location.origin+location.pathname+'?catalog=1'),'_blank')})};
 m.appendChild(pub);
 var cl=document.createElement('button');cl.textContent='إغلاق';cl.style.cssText='width:100%;padding:14px;background:#c62828;color:#fff;border:0;border-radius:12px';
 cl.onclick=function(){m.style.display='none'};m.appendChild(cl);m.style.display='block';
 };
+})();
+</script>
+<script>
+(function(){var f=window.fetch;window.fetch=function(u,o){try{if(typeof u=='string'&&u.indexOf('/shopData/offerCatalog.json')>-1&&o&&o.method=='PUT')localStorage.setItem('shop1_offerCatalog',o.body)}catch(e){}return f.apply(this,arguments)};
+if(typeof collectData=='function'){var c=collectData;collectData=function(){var d=c();try{var v=localStorage.getItem('shop1_offerCatalog');if(v)d.offerCatalog=JSON.parse(v)}catch(e){}return d}}
+f(DBURL+'/shopData/offerCatalog.json').then(function(r){return r.json()}).then(function(v){if(v)localStorage.setItem('shop1_offerCatalog',JSON.stringify(v))}).catch(function(){});
 })();
 </script>
 </body></html>
