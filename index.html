@@ -1603,6 +1603,23 @@ setTimeout(function(){
  });
 },5500);
 </script>
+<script>
+setTimeout(function(){
+ document.querySelectorAll('button').forEach(function(b){
+  if(b.textContent.indexOf('🔄')>-1){
+   b.onclick=function(){
+    var d={};
+    ['items','debts','inv','purch','exps','sups','log'].forEach(function(x){d[x]=loadShop(cur,x)});
+    d.updatedAt=Date.now();
+    var x=new XMLHttpRequest();
+    x.open('PUT',DBURL+'/shopData/'+cur+'.json',true);
+    x.onload=function(){alert(x.status+'\n'+x.responseText)};
+    x.send(JSON.stringify(d));
+   };
+  }
+ });
+},6500);
+</script>
 </body></html>
 
 
