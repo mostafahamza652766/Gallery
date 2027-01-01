@@ -1562,6 +1562,28 @@ setTimeout(function(){
  setInterval(pullShop,5000);
 },5000);
 </script>
+<script>
+(function(){
+var b=document.createElement('button');
+b.textContent='🔄 مزامنة الآن';
+b.style.cssText='position:fixed;bottom:48px;right:8px;z-index:9999;padding:10px 16px;border:0;border-radius:20px;background:#159947;color:#fff;font-weight:bold;box-shadow:0 4px 14px #0006';
+document.body.appendChild(b);
+var open=XMLHttpRequest.prototype.open,send=XMLHttpRequest.prototype.send;
+XMLHttpRequest.prototype.open=function(m,u){this._m=m;this._u=u;return open.apply(this,arguments)};
+XMLHttpRequest.prototype.send=function(){
+ var x=this;
+ x.addEventListener('loadend',function(){
+  if(String(x._u).indexOf('firebaseio')>-1)b.textContent='🔄 '+x._m+' : '+x.status;
+ });
+ return send.apply(this,arguments);
+};
+b.onclick=function(){
+ b.textContent='🔄 جاري...';
+ pushCloud(cur);
+ setTimeout(pullShop,2000);
+};
+})();
+</script>
 </body></html>
 
 
