@@ -1730,6 +1730,9 @@ if(typeof collectData=='function'){var c=collectData;collectData=function(){var 
 <script>
 setTimeout(function(){try{var d=collectData();alert(Object.keys(d)+' | '+Object.keys(d.shop1||{}))}catch(e){alert('ERR '+e)}},1500);
 </script>
+<script>
+setTimeout(function(){try{alert(typeof pushCloud+'\n'+String(pushCloud).slice(0,900))}catch(e){alert('ERR '+e)}},1500);
+</script>
 </body></html>
 
 
