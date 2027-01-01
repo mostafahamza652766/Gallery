@@ -1647,6 +1647,73 @@ setTimeout(function(){
  });
 },600);
 </script>
+<script>
+(function(){
+if(location.search.indexOf('catalog=1')<0)return;
+document.body.innerHTML='<div style="text-align:center;padding:40px">جاري تحميل العروض...</div>';
+fetch(DBURL+'/offerCatalog.json').then(function(r){return r.json()}).then(function(d){
+if(!d||!d.items||!d.items.length){document.body.innerHTML='<div style="text-align:center;padding:40px">مفيش عروض حاليا</div>';return}
+var h='<div style="background:#1565C0;color:#fff;text-align:center;padding:18px"><h1>معرض عبدالعزيز فهمى</h1><div style="font-size:20px">'+d.title+'</div></div>';
+h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px">';
+d.items.forEach(function(it){
+h+='<div style="background:#fff;border-radius:14px;padding:10px;text-align:center">';
+h+=it.img?'<img src="'+it.img+'" style="width:100%;height:130px;object-fit:cover;border-radius:10px">':'<div style="height:130px;font-size:50px;background:#e3f2fd;border-radius:10px">🛍️</div>';
+h+='<div style="font-weight:bold;margin:8px 0">'+it.n+'</div>';
+if(it.old>it.price)h+='<div style="color:#999;text-decoration:line-through">'+it.old.toLocaleString()+' جنيه</div>';
+h+='<div style="color:#1565C0;font-size:22px;font-weight:bold">'+it.price.toLocaleString()+' جنيه</div>';
+h+='<a href="https://wa.me/201080605271?text='+encodeURIComponent('عايز أطلب: '+it.n+' بسعر العرض '+it.price+' جنيه')+'" style="display:block;background:#25D366;color:#fff;padding:10px;border-radius:10px;text-decoration:none;margin-top:8px">اطلب على واتساب</a></div>';
+});
+document.body.innerHTML=h+'</div>';
+});
+})();
+</script>
+<script>
+(function(){
+if(location.search.indexOf('catalog=1')>-1)return;
+var photos={},sel={};
+try{photos=JSON.parse(localStorage.getItem('shop1_catPhotos'))||{}}catch(e){}
+try{sel=JSON.parse(localStorage.getItem('shop1_catSel'))||{}}catch(e){}
+function save(){localStorage.setItem('shop1_catSel',JSON.stringify(sel));localStorage.setItem('shop1_catPhotos',JSON.stringify(photos))}
+var btn=document.createElement('button');btn.textContent='🎁 كتالوج العروض';btn.style.gridColumn='1/-1';
+document.querySelector('.menu').appendChild(btn);
+setInterval(function(){btn.style.display=(cur=='shop1')?'block':'none'},300);
+var m=document.createElement('div');m.style.cssText='display:none;position:fixed;inset:0;background:#f4f6fb;z-index:99;overflow:auto;padding:12px';document.body.appendChild(m);
+btn.onclick=function(){
+var list=loadShop('shop1','items');m.innerHTML='<h2 style="text-align:center">🎁 كتالوج عروض عبدالعزيز فهمى</h2>';
+var title=document.createElement('input');title.placeholder='عنوان العرض';title.value=sel._title||'';title.style.cssText='width:100%;padding:12px;box-sizing:border-box;margin-bottom:8px';
+title.oninput=function(){sel._title=title.value;save()};m.appendChild(title);
+var search=document.createElement('input');search.placeholder='🔍 دور على صنف';search.style.cssText=title.style.cssText;m.appendChild(search);
+var box=document.createElement('div');m.appendChild(box);
+function draw(){box.innerHTML='';list.forEach(function(it){
+if(search.value&&it.n.indexOf(search.value.trim())<0)return;
+var s=sel[it.n]||{};
+var row=document.createElement('div');row.style.cssText='background:#fff;border-radius:12px;padding:10px;margin-bottom:8px;display:flex;gap:8px;align-items:center';
+var chk=document.createElement('input');chk.type='checkbox';chk.checked=!!s.on;chk.style.cssText='width:28px;height:28px';
+var img=document.createElement('img');img.style.cssText='width:56px;height:56px;object-fit:cover;border-radius:8px;background:#e3f2fd';if(photos[it.n])img.src=photos[it.n];
+var file=document.createElement('input');file.type='file';file.accept='image/*';file.style.display='none';
+img.onclick=function(){file.click()};
+file.onchange=function(){var f=file.files[0];if(!f)return;var im=new Image();im.onload=function(){var c=document.createElement('canvas');var sc=Math.min(1,600/im.width);c.width=im.width*sc;c.height=im.height*sc;c.getContext('2d').drawImage(im,0,0,c.width,c.height);photos[it.n]=c.toDataURL('image/jpeg',0.7);save();draw()};im.src=URL.createObjectURL(f)};
+var mid=document.createElement('div');mid.style.flex='1';mid.innerHTML='<b>'+it.n+' (مخزون '+it.q+')</b>';
+var pr=document.createElement('div');pr.style.cssText='display:flex;gap:6px;margin-top:6px';
+var o=document.createElement('input');o.type='number';o.placeholder='قبل';o.value=s.old||it.sell||'';o.style.width='45%';
+var n=document.createElement('input');n.type='number';n.placeholder='سعر العرض';n.value=s.price||'';n.style.width='45%';
+o.oninput=n.oninput=function(){if(!sel[it.n])sel[it.n]={};sel[it.n].old=num(o.value);sel[it.n].price=num(n.value);save()};
+chk.onchange=function(){if(!sel[it.n])sel[it.n]={old:num(o.value),price:num(n.value)};sel[it.n].on=chk.checked;save()};
+pr.appendChild(o);pr.appendChild(n);mid.appendChild(pr);
+row.appendChild(chk);row.appendChild(img);row.appendChild(mid);row.appendChild(file);box.appendChild(row);
+})}
+search.oninput=draw;draw();
+var pub=document.createElement('button');pub.textContent='🚀 نشر وبعت واتساب';pub.style.cssText='width:100%;padding:16px;background:#25D366;color:#fff;border:0;border-radius:12px;margin:10px 0';
+pub.onclick=function(){var out=[];Object.keys(sel).forEach(function(k){var s=sel[k];if(k!='_title'&&s.on&&s.price>0)out.push({n:k,old:s.old||0,price:s.price,img:photos[k]||''})});
+if(!out.length)return alert('علم على صنف وحط سعر عرض');
+fetch(DBURL+'/offerCatalog.json',{method:'PUT',body:JSON.stringify({title:sel._title||'عروض خاصة',items:out})}).then(function(){
+window.open('https://wa.me/?text='+encodeURIComponent((sel._title||'عروض خاصة')+' 🎁\nمعرض عبدالعزيز فهمى\n'+location.origin+location.pathname+'?catalog=1'),'_blank')})};
+m.appendChild(pub);
+var cl=document.createElement('button');cl.textContent='إغلاق';cl.style.cssText='width:100%;padding:14px;background:#c62828;color:#fff;border:0;border-radius:12px';
+cl.onclick=function(){m.style.display='none'};m.appendChild(cl);m.style.display='block';
+};
+})();
+</script>
 </body></html>
 
 
