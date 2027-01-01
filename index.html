@@ -1931,6 +1931,9 @@ setSync('ok');
 };
 alert('تم تفعيل الحفظ الجديد');
 </script>
+<script>
+alert('المفاتيح: '+Object.keys(localStorage).filter(function(k){return /offer|catalog|عرض/i.test(k)}).join(' , '));
+</script>
 </body></html>
 
 
