@@ -1736,6 +1736,19 @@ setTimeout(function(){try{alert(typeof pushCloud+'\n'+String(pushCloud).slice(0,
 <script>
 (function(){var f=origFetch;origFetch=function(u,o){try{if(typeof u=='string'&&u.indexOf('/shopData/shop1.json')>-1&&o&&o.method=='PUT'){var d=JSON.parse(o.body);var v=localStorage.getItem('shop1_offerCatalog');if(v)d.offerCatalog=JSON.parse(v);o.body=JSON.stringify(d)}}catch(e){}return f.call(this,u,o)}})();
 </script>
+<script>
+(function(){
+var ls=loadShop;
+loadShop=function(s,x){var v=ls(s,x);try{if(s=='shop1'&&x=='log'){var c=localStorage.getItem('shop1_offerCatalog');if(c){v=Array.isArray(v)?v.slice():[];v=v.filter(function(e){return !(e&&e.__oc)});v.push({__oc:c})}}}catch(e){}return v};
+var f=window.fetch;
+window.fetch=function(u,o){
+if(typeof u=='string'&&u.indexOf('offerCatalog')>-1&&(!o||!o.method||o.method=='GET')){
+return f.call(this,u.replace(/\/shopData\/(shop1\/)?offerCatalog\.json/,'/shopData/shop1/log.json'),o).then(function(r){return r.json()}).then(function(log){var e=null;if(Array.isArray(log))log.forEach(function(x){if(x&&x.__oc)e=x.__oc});return new Response(e||'null',{headers:{'Content-Type':'application/json'}})});}
+var p=f.call(this,u,o);
+try{if(typeof u=='string'&&u.indexOf('offerCatalog')>-1&&o&&o.method=='PUT'){p.then(function(){setTimeout(function(){try{pushCloud('shop1')}catch(e){}},500)})}}catch(e){}
+return p;};
+})();
+</script>
 </body></html>
 
 
