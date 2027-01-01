@@ -714,8 +714,6 @@ function pullCloud(){
   loadAll();
  }).catch(function(){})}
 pullCloud();
-setInterval(pullCloud,10000);
-<script>
 function shareInvoiceImage(){
  var phone=cleanPhone(imgInv.phone||prompt('رقم واتساب العميل')||'');
  if(phone.length<12)return alert('اكتب رقم العميل صح الأول');
@@ -917,7 +915,7 @@ setInterval(function(){
   return {'apikey':SB_KEY,'Content-Type':'application/json'};
  }
  function skip(k){
-  return k.indexOf('__sync')===0||k=='pin'||k=='currentShop';
+  return k.indexOf('__sync')===0||k=='pin'||k=='currentShop'||k=='lastTab';
  }
  function snapshot(){
   var o={};
