@@ -1934,6 +1934,17 @@ alert('تم تفعيل الحفظ الجديد');
 <script>
 alert('المفاتيح: '+Object.keys(localStorage).filter(function(k){return /offer|catalog|عرض/i.test(k)}).join(' , '));
 </script>
+<script>
+var _setItem=localStorage.setItem.bind(localStorage);
+localStorage.setItem=function(k,v){
+_setItem(k,v);
+if(/_offerCatalog$/.test(k)){
+var s=k.split('_')[0];
+fetch('https://mostafa-fahmy-default-rtdb.firebaseio.com/shopData/'+s+'/offerCatalog.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:v,keepalive:true});
+}
+};
+alert('تم تفعيل حفظ الكتالوج المباشر');
+</script>
 </body></html>
 
 
