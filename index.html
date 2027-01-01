@@ -1961,6 +1961,9 @@ fetch('https://mostafa-fahmy-default-rtdb.firebaseio.com/shopData/shop1/offerCat
 .then(function(r){return r.text().then(function(t){alert('999 الحالة: '+r.status+' الرد: '+t.slice(0,100))})})
 .catch(function(e){alert('999 خطأ: '+e.message)});
 </script>
+<script>
+alert('888 '+fetch.toString().slice(0,300));
+</script>
 </body></html>
 
 
