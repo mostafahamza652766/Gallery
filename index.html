@@ -1352,6 +1352,37 @@ b.onclick=function(){
 };
 })();
 </script>
+<script>
+(function(){
+var btn=document.createElement('button');
+btn.textContent='🖨️ طباعة بيان الأسعار';
+btn.style.cssText='position:fixed;bottom:18px;left:18px;z-index:998;padding:14px 20px;border:0;border-radius:30px;background:#1565c0;color:#fff;font-size:16px;font-weight:bold;box-shadow:0 4px 14px #0006;display:none';
+document.body.appendChild(btn);
+function visible(el){return el&&el.offsetParent!==null}
+function onPrices(){
+ var els=document.querySelectorAll('h1,h2,h3,div,button');
+ for(var i=0;i<els.length;i++){
+  var t=(els[i].textContent||'').trim();
+  if((t==='بيان أسعار'||t==='بيان اسعار'||t.indexOf('بيان أسعار')===0)&&visible(els[i])&&els[i].children.length<3)return true;
+ }
+ return false;
+}
+setInterval(function(){btn.style.display=onPrices()?'block':'none'},500);
+btn.onclick=function(){
+ var tables=document.querySelectorAll('table'),html='';
+ tables.forEach(function(tb){if(visible(tb))html+=tb.outerHTML});
+ if(!html){alert('افتح بيان الأسعار الأول');return}
+ var info=(typeof INFO!=='undefined'&&INFO[cur])||{};
+ var name=(typeof NAMES!=='undefined'&&NAMES[cur])||'';
+ var h='<h2 style="text-align:center;margin:4px">بيان أسعار</h2>'
+ +'<h3 style="text-align:center;margin:4px">'+name+'</h3>'
+ +'<div style="text-align:center;font-size:14px;margin-bottom:12px">'+(info.addr||'')+'<br>الإدارة: '+(info.mgr||'')+' | '+(info.phone||'')+'<br>التاريخ: '+new Date().toLocaleDateString('ar-EG')+'</div>'+html;
+ var w=window.open('','_blank');
+ w.document.write('<html dir="rtl"><head><meta charset="utf-8"><title>بيان أسعار</title><style>table{width:100%;border-collapse:collapse;text-align:center}th,td{border:1px solid #333;padding:8px}th{background:#159947;color:#fff}button{display:none}</style></head><body style="font-family:sans-serif">'+h+'</body></html>');
+ w.document.close();w.focus();setTimeout(function(){w.print()},400);
+};
+})();
+</script>
 </body></html>
 
 
