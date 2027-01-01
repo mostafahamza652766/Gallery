@@ -1225,9 +1225,9 @@ window.showLog=function(){
  box.querySelector('button').onclick=function(){box.remove()};
  document.body.appendChild(box)};
 function tbl(title,rows){return '<h2>'+title+'</h2><table border="1">'+rows+'</table><br>'}
-window.exportExcel=function(){
+window.exportExcel=function(x){
  var h='<html dir="rtl"><head><meta charset="utf-8"></head><body>';
- [cur].forEach(function(s){
+ [x?'shop'+x:cur].forEach(function(s){
   h+='<h1>'+NAMES[s]+'</h1>';
   h+=tbl('المخزون','<tr><th>الصنف</th><th>العدد</th><th>شراء</th><th>بيع</th><th>قيمة المخزون</th></tr>'
    +loadShop(s,'items').map(function(v){return '<tr><td>'+v.n+'</td><td>'+v.q+'</td><td>'+v.buy+'</td><td>'+v.sell+'</td><td>'+(v.q*v.buy)+'</td></tr>'}).join(''));
@@ -1241,7 +1241,7 @@ window.exportExcel=function(){
  h+='</body></html>';
  var a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob(['\ufeff'+h],{type:'application/vnd.ms-excel'}));
- a.download='بيانات-'+NAMES[cur]+'-'+today()+'.xls';
+ a.download='تقرير-'+NAMES[x?'shop'+x:cur]+'-'+today()+'.xls';a.click();};
 pushCloud=function(s){
  if(!s){pushCloud('shop1');pushCloud('shop2');return}
  var d={};['items','debts','inv','purch','exps','sups','log'].forEach(function(x){d[x]=loadShop(s,x)});
