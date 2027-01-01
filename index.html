@@ -1945,6 +1945,11 @@ fetch('https://mostafa-fahmy-default-rtdb.firebaseio.com/shopData/'+s+'/offerCat
 };
 alert('تم تفعيل حفظ الكتالوج المباشر');
 </script>
+<script>
+fetch('https://mostafa-fahmy-default-rtdb.firebaseio.com/shopData/shop1/offerCatalog.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:localStorage.getItem('shop1_offerCatalog')})
+.then(function(r){return r.text().then(function(t){alert('الرد: '+r.status+' '+t.slice(0,120))})})
+.catch(function(e){alert('خطأ: '+e.message)});
+</script>
 </body></html>
 
 
