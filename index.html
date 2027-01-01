@@ -1320,6 +1320,38 @@ b.onclick=function(){
 };
 })();
 </script>
+<script>
+(function(){
+var b=document.getElementById('invBtn');if(!b)return;
+function n(x){return (+x||0).toLocaleString('en-US')}
+function nm(it){return it.name||it.n||it.title||it.item||it.device||it.desc||it.type||''}
+function qt(it){var v=it.qty;if(v==null)v=it.count;if(v==null)v=it.c;if(v==null)v=it.q;if(v==null)v=it.num;if(v==null)v=it.quantity;return +v||0}
+b.onclick=function(){
+ var rows='',tq=0,tv=0;
+ items.forEach(function(it,i){
+  var q=qt(it),p=+it.buy||0;tq+=q;tv+=q*p;
+  rows+='<tr><td>'+(i+1)+'</td><td style="text-align:right">'+nm(it)+'</td><td>'+n(q)+'</td><td>'+n(p)+'</td><td>'+n(q*p)+'</td></tr>'});
+ var info=INFO[cur]||{};
+ var h='<h2 style="text-align:center;margin:4px">بيان جرد المخزن</h2>'
+ +'<h3 style="text-align:center;margin:4px">'+NAMES[cur]+'</h3>'
+ +'<div style="text-align:center;font-size:14px">'+(info.addr||'')+'<br>الإدارة: '+(info.mgr||'')+' | '+(info.phone||'')+'<br>التاريخ: '+new Date().toLocaleDateString('ar-EG')+'</div>'
+ +'<div style="margin:10px 0;font-weight:bold">عدد الأصناف: '+items.length+' | إجمالي القطع: '+n(tq)+' | قيمة المخزون بسعر الشراء: '+n(tv)+' جنيه</div>'
+ +'<table style="width:100%;border-collapse:collapse;text-align:center" border="1" cellpadding="6">'
+ +'<tr style="background:#159947;color:#fff"><th>م</th><th>الصنف</th><th>العدد</th><th>سعر الشراء</th><th>الإجمالي</th></tr>'+rows+'</table>';
+ var box=document.createElement('div');
+ box.style.cssText='position:fixed;inset:0;background:#000c;z-index:999;overflow:auto;padding:12px';
+ box.innerHTML='<div style="background:#fff;border-radius:14px;padding:16px;max-width:560px;margin:auto" dir="rtl">'+h
+ +'<button id="invPrint2" style="width:100%;padding:13px;margin-top:12px;border:0;border-radius:10px;background:#1565c0;color:#fff;font-size:16px">🖨️ طباعة البيان</button>'
+ +'<button id="invClose2" style="width:100%;padding:13px;margin-top:8px;border:0;border-radius:10px;background:#c62828;color:#fff;font-size:16px">إغلاق</button></div>';
+ document.body.appendChild(box);
+ box.querySelector('#invClose2').onclick=function(){box.remove()};
+ box.querySelector('#invPrint2').onclick=function(){
+  var w=window.open('','_blank');
+  w.document.write('<html dir="rtl"><head><meta charset="utf-8"><title>جرد المخزن</title></head><body style="font-family:sans-serif">'+h+'</body></html>');
+  w.document.close();w.focus();setTimeout(function(){w.print()},400)};
+};
+})();
+</script>
 </body></html>
 
 
