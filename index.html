@@ -180,7 +180,7 @@ function checkPin(){if($('pinInput').value==localStorage.getItem('pin'))$('lock'
 function wipeShop(){
  if(!confirm('هتمسح كل بيانات '+NAMES[cur]+' بس، والمعرض التاني زي ما هو. متأكد؟'))return;
  if(prompt('اكتب كلمة مسح عشان تكمل')!='مسح')return alert('اتلغى المسح');
- ['items','debts','inv','purch','exps','sups'].forEach(function(x){localStorage.removeItem(k(x))});
+ ['items','debts','inv','purch','exps','sups'].forEach(function(x)localStorage.setItem(k(x),'[]')
  loadAll();tab('stock');alert('اتمسحت كل بيانات '+NAMES[cur])}
 function loadAll(){items=load('items');debts=load('debts');invs=load('inv');
  purch=load('purch');exps=load('exps');sups=load('sups');
@@ -714,7 +714,7 @@ function pullCloud(){
     localStorage.setItem(s+'_'+x,JSON.stringify((d[s]&&d[s][x])||[]))})});
   loadAll();
  }).catch(function(){})}
-pullCloud();
+
 function shareInvoiceImage(){
  var phone=cleanPhone(imgInv.phone||prompt('رقم واتساب العميل')||'');
  if(phone.length<12)return alert('اكتب رقم العميل صح الأول');
@@ -1284,6 +1284,7 @@ window.addEventListener('load',function(){
 });
 })();
 </script>
+<script>setTimeout(function(){syncShop.shop1=syncShop.shop2=99999999999999;pushCloud=function(){}},3500);</script>
 </body></html>
 
 
