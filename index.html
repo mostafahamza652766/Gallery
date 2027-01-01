@@ -1950,6 +1950,12 @@ fetch('https://mostafa-fahmy-default-rtdb.firebaseio.com/shopData/shop1/offerCat
 .then(function(r){return r.text().then(function(t){alert('الرد: '+r.status+' '+t.slice(0,120))})})
 .catch(function(e){alert('خطأ: '+e.message)});
 </script>
+<script>
+alert('fetch: '+fetch.toString().slice(0,200));
+fetch('https://mostafa-fahmy-default-rtdb.firebaseio.com/shopData/shop1/offerCatalog.json')
+.then(function(r){alert('نوع الرد: '+typeof r+' | '+JSON.stringify(r).slice(0,200))})
+.catch(function(e){alert('خطأ: '+e.message)});
+</script>
 </body></html>
 
 
