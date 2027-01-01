@@ -1261,6 +1261,7 @@ show();
 <script>(function(){var ts=['نسخة احتياطية','سجل التعديلات','إكسل معرض 1','إكسل معرض 2','الرقم السري','مسح كل البيانات'];document.querySelectorAll('button').forEach(function(b){if(ts.some(function(t){return b.textContent.indexOf(t)>-1})){b.style.height='54px';b.style.opacity='.55';b.style.transition='opacity .2s';b.onmouseenter=b.ontouchstart=function(){b.style.opacity='1'};b.onmouseleave=function(){b.style.opacity='.55'}}})})()</script>
 <script>(function(){var ts=['نسخة احتياطية','سجل التعديلات','إكسل معرض 1','إكسل معرض 2','الرقم السري','مسح كل البيانات'];document.querySelectorAll('button').forEach(function(b){if(ts.some(function(t){return b.textContent.indexOf(t)>-1})){b.style.opacity='1';b.onmouseenter=b.onmouseleave=b.ontouchstart=null;if(b.textContent.indexOf('سجل التعديلات')>-1)b.style.transform='translateY(3px)'}})})()</script>
 <script>(function(){function go(){document.querySelectorAll('button').forEach(function(b){var t=b.textContent.trim();if(t=='تعديل'||t=='مسح'){b.style.float='left';b.style.margin='-54px 0 0 8px'}})}go();new MutationObserver(go).observe(document.body,{childList:true,subtree:true})})()</script>
+<script>(function(){function go(){document.querySelectorAll('button').forEach(function(b){if(b.textContent.trim()=='تعديل')b.style.marginLeft='86px'})}go();new MutationObserver(go).observe(document.body,{childList:true,subtree:true})})()</script>
 </body></html>
 
 
