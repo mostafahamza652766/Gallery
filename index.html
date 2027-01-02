@@ -2109,6 +2109,69 @@ return '<div style="background:#fff;border-radius:16px;padding:16px;margin:12px;
 }
 },300);
 </script>
+<script>
+setInterval(function(){
+document.querySelectorAll('button').forEach(function(b){
+if(b.innerText.indexOf('نشر وبعت')>-1&&!b.dataset.fix3){
+var nb=b.cloneNode(true);
+nb.dataset.fix=1;nb.dataset.fix2=1;nb.dataset.fix3=1;
+b.parentNode.replaceChild(nb,b);
+nb.addEventListener('click',function(e){
+e.stopPropagation();e.preventDefault();
+var win=window.open('','_blank');
+var fields=[...document.querySelectorAll('input,textarea')].filter(function(x){
+return x.type!='checkbox'&&x.type!='number'&&x.type!='hidden'&&x.value&&x.value.trim();
+});
+var title=fields.find(function(x){return x.placeholder&&x.placeholder.indexOf('عنوان')>-1})||fields[fields.length-1];
+var jobs=[];
+document.querySelectorAll('input[type=checkbox]:checked').forEach(function(c){
+var row=c;
+for(var i=0;i<6&&row;i++){
+if(row.querySelectorAll&&row.querySelectorAll('input').length>=2)break;
+row=row.parentElement;
+}
+if(!row)return;
+var ins=[...row.querySelectorAll('input')].filter(function(x){return x.type!='checkbox'});
+var offer=ins.find(function(x){return x.placeholder&&x.placeholder.indexOf('العرض')>-1});
+var sale=ins.find(function(x){return x!==offer});
+var name=row.innerText.split('(')[0].trim().split('\n').pop().trim();
+var scope=row,img=null,bg='';
+for(var j=0;j<4&&scope;j++){
+img=scope.querySelector('img');
+if(img)break;
+var els=[scope,...scope.querySelectorAll('*')];
+var found=els.find(function(el){return getComputedStyle(el).backgroundImage.indexOf('url(')==0});
+if(found){bg=getComputedStyle(found).backgroundImage.slice(5,-2);break}
+scope=scope.parentElement;
+}
+var src=img?img.src:bg;
+jobs.push(new Promise(function(res){
+if(!src){res({n:name,o:offer?offer.value:'',s:sale?sale.value:'',i:''});return}
+var im=new Image();
+im.onload=function(){
+try{
+var cv=document.createElement('canvas');
+cv.width=140;cv.height=140;
+cv.getContext('2d').drawImage(im,0,0,140,140);
+res({n:name,o:offer?offer.value:'',s:sale?sale.value:'',i:cv.toDataURL('image/jpeg',0.55)});
+}catch(err){res({n:name,o:offer?offer.value:'',s:sale?sale.value:'',i:src.length<500?src:''})}
+};
+im.onerror=function(){res({n:name,o:offer?offer.value:'',s:sale?sale.value:'',i:''})};
+im.src=src;
+}));
+});
+Promise.all(jobs).then(function(items){
+var t=title?title.value.trim():'';
+var data=encodeURIComponent(JSON.stringify({t:t,items:items}));
+var link=location.origin+location.pathname+'?catalog=1#offers='+data;
+var url='https://wa.me/?text='+encodeURIComponent(t+'\n'+link);
+if(win)win.location=url;else window.open(url,'_blank');
+});
+},true);
+}
+});
+},300);
+</script>
 </body></html>
 
 
