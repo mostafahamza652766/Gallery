@@ -2172,6 +2172,17 @@ if(win)win.location=url;else window.open(url,'_blank');
 });
 },300);
 </script>
+<script>
+setInterval(function(){
+document.querySelectorAll('button').forEach(function(b){
+if(b.innerText.indexOf('نشر وبعت')>-1&&!b.dataset.native){
+var nb=b.cloneNode(true);
+nb.dataset.fix=1;nb.dataset.fix2=1;nb.dataset.fix3=1;nb.dataset.native=1;
+b.parentNode.replaceChild(nb,b);
+}
+});
+},200);
+</script>
 </body></html>
 
 
