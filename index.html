@@ -1978,6 +1978,23 @@ c.appendChild(b);
 });
 },1000);
 </script>
+<script>
+setInterval(function(){
+if(location.search.indexOf('catalog=1')>-1)return;
+var items=loadShop('shop1','items');
+document.querySelectorAll('b').forEach(function(b){
+if(b.innerText.indexOf('(مخزون')<0||b.querySelector('.buyPrice'))return;
+var name=b.innerText.split(' (مخزون')[0].trim();
+var it=items.find(function(x){return x.n==name});
+if(!it)return;
+var s=document.createElement('span');
+s.className='buyPrice';
+s.style.color='#c62828';
+s.textContent=' شراء: '+it.buy;
+b.appendChild(s);
+});
+},1000);
+</script>
 </body></html>
 
 
