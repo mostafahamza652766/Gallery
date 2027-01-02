@@ -1964,6 +1964,20 @@ d.style.padding='6px';
 document.querySelectorAll('img').forEach(function(i){i.style.height='90px'});
 },2800);
 </script>
+<script>
+setInterval(function(){
+if(location.search.indexOf('catalog=1')<0)return;
+document.querySelectorAll('div[style*="grid"] > div').forEach(function(c){
+if(c.querySelector('button'))return;
+var t=c.innerText.split('\n');
+var b=document.createElement('button');
+b.textContent='اطلب واتساب';
+b.style.cssText='display:block;width:100%;background:#25D366;color:#fff;padding:8px;border:0;border-radius:10px;margin-top:8px;font-size:14px';
+b.onclick=function(){location.href='https://wa.me/201080605271?text='+encodeURIComponent('عايز أطلب: '+t[0])};
+c.appendChild(b);
+});
+},1000);
+</script>
 </body></html>
 
 
