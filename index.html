@@ -2183,6 +2183,15 @@ b.parentNode.replaceChild(nb,b);
 });
 },200);
 </script>
+<script>
+setInterval(function(){
+document.querySelectorAll('button').forEach(function(b){
+if(b.innerText.indexOf('نشر وبعت')>-1){
+b.dataset.fix=1;b.dataset.fix2=1;b.dataset.fix3=1;b.dataset.native=1;
+}
+});
+},50);
+</script>
 </body></html>
 
 
