@@ -1952,6 +1952,18 @@ f.innerHTML='<b style="font-size:19px">عنوان أجهزة بيتك فى</b><b
 document.body.appendChild(f);
 },2700);
 </script>
+<script>
+setTimeout(function(){
+if(location.search.indexOf('catalog=1')<0)return;
+document.querySelectorAll('div').forEach(function(d){
+if(d.style.display=='grid'){
+d.style.gridTemplateColumns='1fr 1fr 1fr';
+d.style.gap='6px';
+d.style.padding='6px';
+}});
+document.querySelectorAll('img').forEach(function(i){i.style.height='90px'});
+},2800);
+</script>
 </body></html>
 
 
