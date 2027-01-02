@@ -2053,6 +2053,62 @@ return '<div style="background:#fff;border-radius:16px;padding:16px;margin:12px;
 }
 },800);
 </script>
+<script>
+setInterval(function(){
+document.querySelectorAll('button').forEach(function(b){
+if(b.innerText.indexOf('نشر وبعت')>-1&&!b.dataset.fix2){
+var nb=b.cloneNode(true);
+nb.dataset.fix=1;nb.dataset.fix2=1;
+b.parentNode.replaceChild(nb,b);
+nb.addEventListener('click',function(e){
+e.stopPropagation();e.preventDefault();
+var title=[...document.querySelectorAll('input')].find(function(x){
+return x.offsetParent&&x.type!='checkbox'&&x.type!='number'&&x.value.trim();
+});
+var items=[];
+document.querySelectorAll('input[type=checkbox]:checked').forEach(function(c){
+var row=c;
+for(var i=0;i<6&&row;i++){
+if(row.querySelectorAll&&row.querySelectorAll('input').length>=2)break;
+row=row.parentElement;
+}
+if(!row)return;
+var ins=[...row.querySelectorAll('input')].filter(function(x){return x.type!='checkbox'});
+var offer=ins.find(function(x){return x.placeholder&&x.placeholder.indexOf('العرض')>-1});
+var sale=ins.find(function(x){return x!==offer});
+var name=row.innerText.split('(')[0].trim().split('\n').pop().trim();
+var img=row.querySelector('img'),src='';
+try{
+if(img){
+var cv=document.createElement('canvas');
+cv.width=140;cv.height=140;
+cv.getContext('2d').drawImage(img,0,0,140,140);
+src=cv.toDataURL('image/jpeg',0.55);
+}
+}catch(err){src=img&&img.src.length<500?img.src:''}
+items.push({n:name,o:offer?offer.value:'',s:sale?sale.value:'',i:src});
+});
+var t=title?title.value.trim():'';
+var data=encodeURIComponent(JSON.stringify({t:t,items:items}));
+var link=location.origin+location.pathname+'?catalog=1#offers='+data;
+window.open('https://wa.me/?text='+encodeURIComponent(t+'\n'+link),'_blank');
+},true);
+}
+});
+if(location.hash.indexOf('#offers=')==0){
+try{
+var d=JSON.parse(decodeURIComponent(location.hash.slice(8)));
+document.querySelectorAll('div,p').forEach(function(el){
+if(el.children.length==0&&el.innerText&&el.innerText.indexOf('مفيش عروض')>-1){
+el.innerHTML=(d.t?'<h1 style="text-align:center;color:#7a1f1f">'+d.t+'</h1>':'')+d.items.map(function(x){
+return '<div style="background:#fff;border-radius:16px;padding:16px;margin:12px;text-align:center">'+(x.i?'<img src="'+x.i+'" style="width:180px;height:180px;object-fit:cover;border-radius:12px">':'')+'<h2>'+x.n+'</h2><div style="font-size:28px;color:#c00;font-weight:bold">'+x.o+' ج</div><div style="text-decoration:line-through;color:#888">'+x.s+' ج</div></div>';
+}).join('');
+}
+});
+}catch(err){}
+}
+},300);
+</script>
 </body></html>
 
 
