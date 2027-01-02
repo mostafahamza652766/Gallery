@@ -1728,10 +1728,9 @@ f(DBURL+'/shopData/offerCatalog.json').then(function(r){return r.json()}).then(f
 if(typeof collectData=='function'){var c=collectData;collectData=function(){var d=c();delete d.offerCatalog;try{var v=localStorage.getItem('shop1_offerCatalog');if(v&&d.shop1)d.shop1.offerCatalog=JSON.parse(v)}catch(e){}return d}}})();
 </script>
 <script>
-setTimeout(function(){try{var d=collectData();alert(Object.keys(d)+' | '+Object.keys(d.shop1||{}))}catch(e){alert('ERR '+e)}},1500);
+
 </script>
 <script>
-setTimeout(function(){try{alert(typeof pushCloud+'\n'+String(pushCloud).slice(0,900))}catch(e){alert('ERR '+e)}},1500);
 </script>
 <script>
 (function(){var f=origFetch;origFetch=function(u,o){try{if(typeof u=='string'&&u.indexOf('/shopData/shop1.json')>-1&&o&&o.method=='PUT'){var d=JSON.parse(o.body);var v=localStorage.getItem('shop1_offerCatalog');if(v)d.offerCatalog=JSON.parse(v);o.body=JSON.stringify(d)}}catch(e){}return f.call(this,u,o)}})();
@@ -1864,7 +1863,6 @@ origFetch('https://mostafa-fahmy-default-rtdb.firebaseio.com/shopData/shop1/offe
 .then(function(r){return r.json()}).then(function(d){
 if(typeof d=='string')d=JSON.parse(d);
 var items=d&&d.items?(Array.isArray(d.items)?d.items:Object.values(d.items)):[];
-alert('وصل2: '+items.length+' منتج');
 if(!items.length)return;
 var h='<div style="background:#1565C0;color:#fff;text-align:center;padding:18px;font-family:sans-serif"><h1>معرض عبدالعزيز فهمى</h1><div style="font-size:20px">'+(d.title||'')+'</div></div>';
 h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px;font-family:sans-serif">';
