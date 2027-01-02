@@ -1944,7 +1944,13 @@ x.send(v);
 setTimeout(function(){if(location.search.indexOf('catalog=1')<0)return;document.querySelectorAll('div[style*="grid"] > div').forEach(function(c){if(c.querySelector('button'))return;var t=c.innerText.split('\n');var b=document.createElement('button');b.textContent='اطلب واتساب';b.style.cssText='display:block;width:100%;background:#25D366;color:#fff;padding:10px;border:0;border-radius:10px;margin-top:8px;font-size:16px';b.onclick=function(){location.href='https://wa.me/201080605271?text='+encodeURIComponent('عايز أطلب: '+t[0])};c.appendChild(b)})},2600);
 </script>
 <script>
-setTimeout(function(){if(location.search.indexOf('catalog=1')<0)return;var f=document.createElement('div');f.style.cssText='background:#0D47A1;color:#fff;text-align:center;padding:18px 12px;margin-top:10px;font-family:sans-serif;line-height:1.9';f.innerHTML='<div style="font-size:19px;font-weight:bold">معرض عبدالعزيز فهمى</div><div>شارع بورسعيد، أمام بنك التنمية والائتمان الزراعى</div><div>مركز العدوة، محافظة المنيا</div><div>المدير: <a href="tel:01153515473" style="color:#fff;font-weight:bold;text-decoration:none;direction:ltr;display:inline-block">01153515473</a></div>';document.body.appendChild(f)},2700);
+setTimeout(function(){
+if(location.search.indexOf('catalog=1')<0)return;
+var f=document.createElement('div');
+f.style.cssText='background:#0D47A1;color:#fff;text-align:center;padding:18px;font-family:sans-serif;line-height:1.9';
+f.innerHTML='<b style="font-size:19px">عنوان أجهزة بيتك فى</b><br>شارع بورسعيد، أمام بنك التنمية والائتمان الزراعى<br>مركز العدوة، محافظة المنيا<br>المدير: <a href="tel:01153515473" style="color:#fff;font-weight:bold">01153515473</a>';
+document.body.appendChild(f);
+},2700);
 </script>
 </body></html>
 
