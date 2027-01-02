@@ -1995,6 +1995,21 @@ b.appendChild(s);
 });
 },1000);
 </script>
+<script>
+setInterval(function(){
+var els=[...document.querySelectorAll('div')].filter(function(e){
+return e.innerText&&e.innerText.indexOf('قرب يخلص')>-1&&e.innerText.indexOf('باقي')>-1;
+});
+els.sort(function(a,b){return a.innerText.length-b.innerText.length});
+var box=els[0];
+if(!box)return;
+box.style.maxHeight='105px';
+box.style.overflowY='auto';
+box.style.fontSize='13px';
+box.style.lineHeight='1.5';
+box.style.padding='8px';
+},800);
+</script>
 </body></html>
 
 
